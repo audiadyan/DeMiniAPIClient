@@ -5,11 +5,16 @@ import PackageDescription
 
 let package = Package(
     name: "DeMiniAPIClient",
+    platforms: [.iOS(.v15), .macOS(.v12)],
     products: [
         // Products define the executables and libraries a package produces, making them visible to other packages.
         .library(
             name: "DeMiniAPIClient",
             targets: ["DeMiniAPIClient"]
+        ),
+        .executable(
+            name: "DeMiniAPIClientExample",
+            targets: ["DeMiniAPIClientExample"]
         ),
     ],
     targets: [
@@ -18,6 +23,10 @@ let package = Package(
         .target(
             name: "DeMiniAPIClient"
         ),
-
+        .executableTarget(
+            name: "DeMiniAPIClientExample",
+            dependencies: ["DeMiniAPIClient"]
+        ),
+        
     ]
 )
